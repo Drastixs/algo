@@ -49,6 +49,32 @@ Early development. Android first, installed by sideloading. iOS will follow.
 
 React Native and TypeScript, with one embedded web view per platform and injected CSS and JavaScript for filtering.
 
+## Development
+
+Algo is an Expo (React Native) app in TypeScript.
+
+```bash
+npm install
+npm test            # unit tests: limits, cooling-off, allowlist, migrations, filter engine
+npm run typecheck
+npx expo lint
+npm run android     # build and install a development build on a connected device
+```
+
+To make an APK to sideload: `npx expo prebuild -p android`, then `cd android && ./gradlew assembleRelease`.
+
+### Layout
+
+| Path | What it holds |
+| --- | --- |
+| `src/platforms/` | One file per platform: URL rules, filter selectors, account rules, import steps. Pure data. |
+| `src/engine/` | The script injected into each web view. It applies the platform data, hides posts until their author is confirmed and reports routes and posts shown. |
+| `src/core/` | Platform-agnostic, pure logic: limits, cooling-off, allowlist, time. |
+| `src/state/` | The stored data shape, its migration and the app store. |
+| `src/screens/`, `src/ui/` | The native shell: tabs, lock screen, statistics, settings, allowlist and import. |
+
+When a platform changes its markup, fix the selectors in `src/platforms/`. The engine does not need to change.
+
 ## Contributing
 
 Algo is open source and contributions are welcome. Read [AGENTS.md](AGENTS.md) first: it defines the product principles, the behaviour that must not change and the standard every change is held to.
